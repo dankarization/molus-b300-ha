@@ -1,0 +1,19 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Molus B300",
+        "data": {
+          "name": "Name",
+          "mac": "Bluetooth address"
+        }
+      }
+    },
+    "error": {
+      "invalid_mac": "Bluetooth address must look like C2:37:F0:34:50:05"
+    },
+    "abort": {
+      "already_configured": "This light is already configured"
+    }
+  }
+}
