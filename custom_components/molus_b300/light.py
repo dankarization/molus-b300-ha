@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from bleak.backends.characteristic import BleakGATTCharacteristic
 from bleak_retry_connector import BleakClientWithServiceCache, establish_connection
@@ -23,6 +23,9 @@ from homeassistant.const import CONF_NAME
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import CONNECTION_BLUETOOTH, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+
+if TYPE_CHECKING:
+    from bleak.backends.device import BLEDevice
 
 from .const import (
     DOMAIN,
@@ -119,15 +122,24 @@ class MolusB300Light(LightEntity):
                 self.async_write_ha_state()
             await asyncio.sleep(RECONNECT_DELAY)
 
+    def _async_ble_device(self) -> BLEDevice | None:
+        """Return the light from whichever connectable scanner HA picks now."""
+        return async_ble_device_from_address(self.hass, self._mac, connectable=True)
+
     async def _connect(self) -> None:
-        device = async_ble_device_from_address(self.hass, self._mac, connectable=True)
+        device = self._async_ble_device()
         if device is None:
             raise RuntimeError(f"Bluetooth device {self._mac} not found")
+        # Ask Home Assistant's Bluetooth manager for a fresh BLEDevice on every
+        # retry. It returns the device as seen by the connectable adapter or
+        # ESPHome Bluetooth proxy with the best signal, so a reconnect can go
+        # through a different adapter or proxy than the previous connection.
         client = await establish_connection(
             BleakClientWithServiceCache,
             device,
             self._mac,
             disconnected_callback=self._on_disconnect,
+            ble_device_callback=self._async_ble_device,
         )
         await client.start_notify(NOTIFY_UUID, self._on_notify)
         self._client = client

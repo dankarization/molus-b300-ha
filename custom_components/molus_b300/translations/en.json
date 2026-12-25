@@ -3,14 +3,37 @@
     "step": {
       "user": {
         "title": "Molus B300",
+        "menu_options": {
+          "discovery": "Add a discovered Molus B300",
+          "manual": "Enter a Bluetooth address manually"
+        }
+      },
+      "discovery": {
+        "title": "Discovered Molus B300",
+        "description": "Home Assistant found these Molus B300 lights over Bluetooth. Pick one to add.",
+        "data": {
+          "mac": "Discovered light",
+          "name": "Name"
+        }
+      },
+      "manual": {
+        "title": "Add Molus B300",
+        "description": "Enter the Bluetooth address (MAC) of the light, for example AA:BB:CC:DD:EE:FF. Each light is added as its own entry.",
         "data": {
           "name": "Name",
           "mac": "Bluetooth address"
         }
+      },
+      "bluetooth_confirm": {
+        "title": "Molus B300",
+        "description": "Found {name} ({address}). Add this light to Home Assistant?",
+        "data": {
+          "name": "Name"
+        }
       }
     },
     "error": {
-      "invalid_mac": "Bluetooth address must look like C2:37:F0:34:50:05"
+      "invalid_mac": "Bluetooth address must look like AA:BB:CC:DD:EE:FF"
     },
     "abort": {
       "already_configured": "This light is already configured"

@@ -5,7 +5,10 @@ DOMAIN = "molus_b300"
 CONF_MAC = "mac"
 
 DEFAULT_NAME = "Molus B300"
-DEFAULT_MAC = "C2:37:F0:34:50:05"
+
+# The Molus B300 (PLB106) advertises as "B106_XXXX". The name is carried in the
+# scan response together with manufacturer data (company 0x0905, "pl0106").
+LOCAL_NAME_PREFIX = "B106_"
 
 SERVICE_UUID = "0000fee9-0000-1000-8000-00805f9b34fb"
 WRITE_UUID = "d44bc439-abfd-45a2-b575-925416129600"
